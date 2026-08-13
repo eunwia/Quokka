@@ -4,6 +4,7 @@ import {
   BookOpen, Plus, Play, Trash2, Trophy, Clock, FileText, 
   HelpCircle, Sparkles, AlertCircle, RefreshCw 
 } from 'lucide-react';
+import quokkaLogo from '../assets/quokka_logo.png';
 
 export default function Dashboard({ onSelectQuiz, onCreateNewQuiz, onError }) {
   const { user } = useAuth();
@@ -85,8 +86,8 @@ export default function Dashboard({ onSelectQuiz, onCreateNewQuiz, onError }) {
       {/* Header Banner */}
       <div className="bg-cardbg rounded-3xl p-6 sm:p-8 shadow-soft border border-quokka-200/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
-            <span className="text-3xl">🦘</span>
+          <div className="flex items-center gap-2.5">
+            <img src={quokkaLogo} alt="Quokka Logo" className="w-9 h-9 object-contain" />
             <h2 className="font-display font-bold text-2xl sm:text-3xl text-quokka-950 tracking-tight">
               My Quizzes
             </h2>

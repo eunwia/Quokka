@@ -4,6 +4,7 @@ import {
   LogIn, UserPlus, LogOut, BookOpen, PlusCircle, User, 
   ShoppingBag, Tag, Download, Menu, X, ChevronDown, Sparkles 
 } from 'lucide-react';
+import quokkaLogo from '../assets/quokka_logo.png';
 
 export default function Header({ 
   currentStep, 
@@ -61,8 +62,8 @@ export default function Header({
       <div className="max-w-6xl mx-auto flex items-center justify-between gap-4">
         {/* Brand Logo & Name */}
         <div className="flex items-center gap-3 cursor-pointer group" onClick={handleLogoClick}>
-          <div className="w-10 h-10 sm:w-11 sm:h-11 bg-quokka-100 border-2 border-quokka-300 rounded-2xl flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-            <span className="text-2xl">🦘</span>
+          <div className="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center group-hover:scale-105 transition-transform">
+            <img src={quokkaLogo} alt="Quokka Logo" className="w-full h-full object-contain" />
           </div>
           <div>
             <div className="flex items-center gap-2">

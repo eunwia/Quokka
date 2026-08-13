@@ -1,5 +1,6 @@
 import React from 'react';
 import { UserPlus, LogIn, FileText, Brain, Trophy } from 'lucide-react';
+import quokkaLogo from '../assets/quokka_logo.png';
 
 export default function HomePage({ onNavigateSignup, onNavigateLogin }) {
   return (
@@ -10,15 +11,10 @@ export default function HomePage({ onNavigateSignup, onNavigateLogin }) {
         <div className="absolute -top-24 -right-24 w-72 h-72 bg-quokka-100/60 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-coral-50/60 rounded-full blur-3xl pointer-events-none" />
 
-        {/* Brand Icon */}
-        <div className="w-20 h-20 sm:w-24 sm:h-24 bg-quokka-100 border-2 border-quokka-300 rounded-3xl mx-auto flex items-center justify-center text-4xl sm:text-5xl shadow-sm mb-6 animate-bounce-gentle">
-          🦘
+        {/* Large Brand Logo (No text) */}
+        <div className="w-48 sm:w-64 max-w-full mx-auto flex items-center justify-center mb-6 animate-bounce-gentle">
+          <img src={quokkaLogo} alt="Quokka Logo" className="w-full h-auto object-contain drop-shadow-md" />
         </div>
-
-        {/* Website Title */}
-        <h1 className="font-display font-bold text-4xl sm:text-6xl text-quokka-950 tracking-tight mb-4">
-          Quokka
-        </h1>
 
         {/* Tagline */}
         <p className="text-base sm:text-xl text-quokka-700 max-w-2xl mx-auto font-medium leading-relaxed mb-8">

@@ -132,7 +132,7 @@ export default function UploadTab({ onTextConfirmed, onError }) {
       {/* Top Welcome Mascot */}
       <Mascot
         mood="happy"
-        message="Hey there! Drop your study notes, PDF, Word doc, or photo below. I'll read it and build a custom quiz for you! 🦘"
+        message="Hey there! Drop your study notes, PDF, Word doc, or photo below. I'll read it and build a custom quiz for you! ✨"
       />
 
       {/* Main Upload Box */}

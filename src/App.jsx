@@ -23,6 +23,8 @@ import MyPurchasesPage from './components/marketplace/MyPurchasesPage';
 import ApiKeyModal from './components/ApiKeyModal';
 import Toast from './components/Toast';
 
+import quokkaLogo from './assets/quokka_logo.png';
+
 // Application Navigation Steps
 const STEP_HOME = 'home';
 const STEP_LOGIN = 'login';
@@ -239,8 +241,8 @@ export default function App() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-warmbg text-quokka-950">
         <div className="text-center space-y-3">
-          <div className="w-16 h-16 bg-quokka-100 border-2 border-quokka-300 rounded-3xl mx-auto flex items-center justify-center text-3xl shadow-sm animate-spin">
-            🦘
+          <div className="w-16 h-16 mx-auto flex items-center justify-center animate-spin">
+            <img src={quokkaLogo} alt="Quokka Logo" className="w-full h-full object-contain" />
           </div>
           <p className="font-display font-semibold text-quokka-700">Loading Quokka...</p>
         </div>
@@ -383,7 +385,10 @@ export default function App() {
 
       {/* Footer */}
       <footer className="py-6 border-t border-quokka-200/70 text-center text-xs text-quokka-600 font-medium">
-        <p>🦘 Quokka</p>
+        <p className="flex items-center justify-center gap-1.5">
+          <img src={quokkaLogo} alt="Quokka Logo" className="w-5 h-5 object-contain inline-block" />
+          <span>Quokka</span>
+        </p>
       </footer>
 
       {/* Modals & Toasts */}

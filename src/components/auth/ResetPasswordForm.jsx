@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { Lock, Eye, EyeOff, CheckCircle2, AlertCircle, KeyRound, LogIn } from 'lucide-react';
+import quokkaLogo from '../../assets/quokka_logo.png';
 
 export default function ResetPasswordForm({ token: initialToken, onNavigateLogin }) {
   const { resetPassword } = useAuth();
@@ -75,8 +76,8 @@ export default function ResetPasswordForm({ token: initialToken, onNavigateLogin
       <div className="bg-cardbg rounded-3xl p-6 sm:p-8 shadow-soft border border-quokka-200/80">
         {/* Header */}
         <div className="text-center mb-6">
-          <div className="w-16 h-16 bg-quokka-100 border-2 border-quokka-300 rounded-3xl mx-auto flex items-center justify-center text-3xl shadow-sm mb-3">
-            🔒
+          <div className="w-32 sm:w-40 mx-auto flex items-center justify-center mb-3">
+            <img src={quokkaLogo} alt="Quokka Logo" className="w-full h-auto object-contain drop-shadow-sm" />
           </div>
           <h2 className="font-display font-bold text-2xl text-quokka-950 tracking-tight">
             Set New Password

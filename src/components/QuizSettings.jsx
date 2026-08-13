@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Sparkles, HelpCircle, Flame, Layers, Loader2, ArrowLeft } from 'lucide-react';
 import Mascot from './Mascot';
+import quokkaLogo from '../assets/quokka_logo.png';
 
 export default function QuizSettings({ onGenerate, onBack, isGenerating }) {
   const [numQuestions, setNumQuestions] = useState(10);
@@ -41,7 +42,7 @@ export default function QuizSettings({ onGenerate, onBack, isGenerating }) {
               <div className="w-20 h-20 bg-quokka-100 rounded-full flex items-center justify-center border-4 border-quokka-300">
                 <Loader2 className="w-10 h-10 text-quokka-600 animate-spin" />
               </div>
-              <span className="absolute -top-2 -right-2 text-2xl animate-bounce">🦘</span>
+              <img src={quokkaLogo} alt="Quokka Logo" className="w-8 h-8 absolute -top-2 -right-2 object-contain animate-bounce" />
             </div>
             <div>
               <h3 className="font-display font-semibold text-lg text-quokka-900">
