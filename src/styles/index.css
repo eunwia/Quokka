@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    background-color: #FAF6F0;
+    color: #4A2E1B;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F4E3CB;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C89355;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #AD743B;
+}
+
+/* Quokka Card styles */
+.quokka-card {
+  background: #FFFFFF;
+  border: 2px solid #F4E3CB;
+  border-radius: 1.5rem;
+  box-shadow: 0 8px 30px rgba(138, 86, 43, 0.05);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.quokka-card-hover:hover {
+  border-color: #DFB480;
+  box-shadow: 0 12px 35px rgba(138, 86, 43, 0.12);
+  transform: translateY(-2px);
+}
+
+/* Custom button styles */
+.btn-primary {
+  background: linear-gradient(135deg, #C89355 0%, #AD743B 100%);
+  color: #FFFFFF;
+  font-weight: 600;
+  border-radius: 1rem;
+  padding: 0.75rem 1.5rem;
+  box-shadow: 0 4px 14px rgba(173, 116, 59, 0.3);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #AD743B 0%, #8A562B 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(173, 116, 59, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-coral {
+  background: linear-gradient(135deg, #FF8A75 0%, #FF6B52 100%);
+  color: #FFFFFF;
+  font-weight: 600;
+  border-radius: 1rem;
+  padding: 0.75rem 1.5rem;
+  box-shadow: 0 4px 14px rgba(255, 107, 82, 0.3);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-coral:hover {
+  background: linear-gradient(135deg, #FF6B52 0%, #E84D33 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(255, 107, 82, 0.4);
+}
+
+.btn-secondary {
+  background: #FAF2E6;
+  color: #8A562B;
+  font-weight: 600;
+  border-radius: 1rem;
+  padding: 0.75rem 1.5rem;
+  border: 1.5px solid #F4E3CB;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background: #F4E3CB;
+  color: #6E4323;
+}
