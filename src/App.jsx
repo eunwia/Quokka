@@ -8,10 +8,18 @@ import QuizSettings from './components/QuizSettings';
 import QuizRunner from './components/QuizRunner';
 import QuizResults from './components/QuizResults';
 import Dashboard from './components/Dashboard';
+
+// Auth Components
 import LoginForm from './components/auth/LoginForm';
 import SignupForm from './components/auth/SignupForm';
 import ForgotPasswordForm from './components/auth/ForgotPasswordForm';
 import ResetPasswordForm from './components/auth/ResetPasswordForm';
+
+// Marketplace Components (Module 3)
+import MarketplaceHome from './components/marketplace/MarketplaceHome';
+import MyListingsPage from './components/marketplace/MyListingsPage';
+import MyPurchasesPage from './components/marketplace/MyPurchasesPage';
+
 import ApiKeyModal from './components/ApiKeyModal';
 import Toast from './components/Toast';
 
@@ -27,6 +35,9 @@ const STEP_PREVIEW = 'preview';
 const STEP_SETTINGS = 'settings';
 const STEP_QUIZ = 'quiz';
 const STEP_RESULTS = 'results';
+const STEP_MARKETPLACE = 'marketplace';
+const STEP_MY_LISTINGS = 'my-listings';
+const STEP_MY_PURCHASES = 'my-purchases';
 
 export default function App() {
   const { user, isAuthenticated, isLoading } = useAuth();
@@ -41,7 +52,7 @@ export default function App() {
   // Session Data State
   const [textData, setTextData] = useState({ text: '', source: '' });
   const [quizSettings, setQuizSettings] = useState({ numQuestions: 10, questionType: 'mixed', difficulty: 'medium' });
-  const [generatedQuiz, setGeneratedQuiz] = useState(null); // { id, title, questions }
+  const [generatedQuiz, setGeneratedQuiz] = useState(null);
   const [userAnswers, setUserAnswers] = useState({});
 
   // Loading & Error States
@@ -53,7 +64,6 @@ export default function App() {
     const savedKey = localStorage.getItem('quokka_anthropic_key');
     if (savedKey) setApiKey(savedKey);
 
-    // Check if token is in URL query parameters (e.g. ?token=123)
     const urlParams = new URLSearchParams(window.location.search);
     const tokenFromUrl = urlParams.get('token');
     if (tokenFromUrl) {
@@ -152,7 +162,6 @@ export default function App() {
     setUserAnswers(answers);
     setStep(STEP_RESULTS);
 
-    // If quiz is saved to database, save the quiz result
     if (generatedQuiz && generatedQuiz.id && isAuthenticated) {
       try {
         const questions = generatedQuiz.questions || [];
@@ -241,15 +250,18 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-warmbg text-quokka-950 font-sans">
-      {/* Top Header */}
+      {/* Persistent Top Navbar */}
       <Header
-        onReset={handleResetAll}
         currentStep={step}
+        onReset={handleResetAll}
         onNavigateHome={() => setStep(STEP_HOME)}
         onNavigateLogin={() => setStep(STEP_LOGIN)}
         onNavigateSignup={() => setStep(STEP_SIGNUP)}
         onNavigateDashboard={() => setStep(STEP_DASHBOARD)}
         onNavigateCreateQuiz={() => setStep(STEP_UPLOAD)}
+        onNavigateMarketplace={() => setStep(STEP_MARKETPLACE)}
+        onNavigateMyListings={() => setStep(STEP_MY_LISTINGS)}
+        onNavigateMyPurchases={() => setStep(STEP_MY_PURCHASES)}
       />
 
       {/* Main Container */}
@@ -292,6 +304,27 @@ export default function App() {
           <ResetPasswordForm
             token={resetToken}
             onNavigateLogin={() => setStep(STEP_LOGIN)}
+          />
+        )}
+
+        {/* Module 3: Marketplace Screens */}
+        {step === STEP_MARKETPLACE && (
+          <MarketplaceHome
+            onNavigateAuth={() => setStep(STEP_LOGIN)}
+            onError={(msg) => setToastMessage(msg)}
+          />
+        )}
+
+        {step === STEP_MY_LISTINGS && (
+          <MyListingsPage
+            onError={(msg) => setToastMessage(msg)}
+          />
+        )}
+
+        {step === STEP_MY_PURCHASES && (
+          <MyPurchasesPage
+            onNavigateMarketplace={() => setStep(STEP_MARKETPLACE)}
+            onError={(msg) => setToastMessage(msg)}
           />
         )}
 

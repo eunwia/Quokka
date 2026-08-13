@@ -10,6 +10,7 @@ import parseRoutes from './routes/parse.js';
 import quizRoutes from './routes/quiz.js';
 import authRoutes from './routes/auth.js';
 import userQuizRoutes from './routes/userQuizzes.js';
+import marketplaceRoutes from './routes/marketplace.js';
 
 dotenv.config();
 
@@ -35,6 +36,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/parse', parseRoutes);
 app.use('/api/quiz', quizRoutes);
 app.use('/api/user-quizzes', userQuizRoutes);
+app.use('/api/marketplace', marketplaceRoutes);
 
 // Serve static frontend files if built in production
 if (process.env.NODE_ENV === 'production') {

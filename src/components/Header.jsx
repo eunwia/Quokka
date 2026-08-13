@@ -1,24 +1,36 @@
-import React from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { LogIn, UserPlus, LogOut, BookOpen, PlusCircle, User } from 'lucide-react';
+import { 
+  LogIn, UserPlus, LogOut, BookOpen, PlusCircle, User, 
+  ShoppingBag, Tag, Download, Menu, X, ChevronDown, Sparkles 
+} from 'lucide-react';
 
 export default function Header({ 
-  onReset, 
   currentStep, 
   onNavigateHome,
   onNavigateLogin, 
   onNavigateSignup, 
   onNavigateDashboard, 
-  onNavigateCreateQuiz 
+  onNavigateCreateQuiz,
+  onNavigateMarketplace,
+  onNavigateMyListings,
+  onNavigateMyPurchases
 }) {
   const { user, isAuthenticated, logout } = useAuth();
 
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isUserDropdownOpen, setIsUserDropdownOpen] = useState(false);
+  const dropdownRef = useRef(null);
+
   const handleLogout = async () => {
+    setIsUserDropdownOpen(false);
+    setIsMobileMenuOpen(false);
     await logout();
     if (onNavigateHome) onNavigateHome();
   };
 
   const handleLogoClick = () => {
+    setIsMobileMenuOpen(false);
     if (isAuthenticated) {
       if (onNavigateDashboard) onNavigateDashboard();
     } else {
@@ -26,12 +38,30 @@ export default function Header({
     }
   };
 
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setIsUserDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  const navItemClass = (stepName) =>
+    `py-2 px-3 sm:px-3.5 rounded-xl font-display font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition-all cursor-pointer ${
+      currentStep === stepName
+        ? 'bg-quokka-200 text-quokka-950 shadow-sm border border-quokka-300'
+        : 'text-quokka-800 hover:bg-quokka-100 hover:text-quokka-950'
+    }`;
+
   return (
     <header className="sticky top-0 z-40 bg-warmbg/90 backdrop-blur-md border-b border-quokka-200/80 px-4 py-3 sm:px-8">
       <div className="max-w-6xl mx-auto flex items-center justify-between gap-4">
         {/* Brand Logo & Name */}
         <div className="flex items-center gap-3 cursor-pointer group" onClick={handleLogoClick}>
-          <div className="w-10 h-10 sm:w-12 sm:h-12 bg-quokka-100 border-2 border-quokka-300 rounded-2xl flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          <div className="w-10 h-10 sm:w-11 sm:h-11 bg-quokka-100 border-2 border-quokka-300 rounded-2xl flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
             <span className="text-2xl">🦘</span>
           </div>
           <div>
@@ -43,60 +73,111 @@ export default function Header({
                 Study AI
               </span>
             </div>
-            <p className="text-xs text-quokka-700 font-medium hidden sm:block">
-              The world's happiest study quiz generator ☀️
-            </p>
           </div>
         </div>
 
-        {/* Auth & Navigation Actions */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        {/* Desktop Navigation Bar */}
+        {isAuthenticated ? (
+          <nav className="hidden md:flex items-center gap-1 bg-warmbg p-1 rounded-2xl border border-quokka-200">
+            {/* Quiz Navigation */}
+            <button
+              type="button"
+              onClick={onNavigateCreateQuiz}
+              className={navItemClass('upload')}
+            >
+              <Sparkles className="w-4 h-4 text-coral-600" />
+              <span>Quiz</span>
+            </button>
+
+            {/* Marketplace Navigation */}
+            <button
+              type="button"
+              onClick={onNavigateMarketplace}
+              className={navItemClass('marketplace')}
+            >
+              <ShoppingBag className="w-4 h-4 text-quokka-600" />
+              <span>Marketplace</span>
+            </button>
+
+            {/* My Quizzes Dashboard */}
+            <button
+              type="button"
+              onClick={onNavigateDashboard}
+              className={navItemClass('dashboard')}
+            >
+              <BookOpen className="w-4 h-4 text-quokka-600" />
+              <span>My Quizzes</span>
+            </button>
+
+            {/* My Listings */}
+            <button
+              type="button"
+              onClick={onNavigateMyListings}
+              className={navItemClass('my-listings')}
+            >
+              <Tag className="w-4 h-4 text-quokka-600" />
+              <span>My Listings</span>
+            </button>
+          </nav>
+        ) : null}
+
+        {/* Right Actions / User Dropdown */}
+        <div className="hidden md:flex items-center gap-3">
           {isAuthenticated ? (
-            <>
-              {/* My Quizzes Dashboard Link */}
+            <div className="relative" ref={dropdownRef}>
+              {/* User Menu Avatar Trigger */}
               <button
                 type="button"
-                onClick={onNavigateDashboard}
-                className={`py-2 px-3 sm:px-4 rounded-xl font-display font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition-all cursor-pointer ${
-                  currentStep === 'dashboard'
-                    ? 'bg-quokka-200 text-quokka-950 shadow-sm'
-                    : 'bg-warmbg hover:bg-quokka-100 text-quokka-800 border border-quokka-200'
-                }`}
+                onClick={() => setIsUserDropdownOpen(!isUserDropdownOpen)}
+                className="py-2 px-3.5 rounded-xl bg-quokka-100 hover:bg-quokka-200 border border-quokka-300 text-quokka-950 font-display font-semibold text-xs sm:text-sm flex items-center gap-2 transition-all cursor-pointer"
               >
-                <BookOpen className="w-4 h-4 text-quokka-600" />
-                <span>My Quizzes</span>
+                <div className="w-6 h-6 rounded-full bg-quokka-300 flex items-center justify-center text-xs font-bold text-quokka-900">
+                  {user?.name ? user.name.charAt(0).toUpperCase() : 'U'}
+                </div>
+                <span>{user?.name}</span>
+                <ChevronDown className={`w-3.5 h-3.5 text-quokka-600 transition-transform ${isUserDropdownOpen ? 'rotate-180' : ''}`} />
               </button>
 
-              {/* Create Quiz Button */}
-              <button
-                type="button"
-                onClick={onNavigateCreateQuiz}
-                className="py-2 px-3 sm:px-4 rounded-xl bg-coral-100 hover:bg-coral-200 border border-coral-400 text-quokka-950 font-display font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition-all cursor-pointer"
-              >
-                <PlusCircle className="w-4 h-4 text-coral-600" />
-                <span className="hidden sm:inline">New Quiz</span>
-              </button>
+              {/* Dropdown Menu */}
+              {isUserDropdownOpen && (
+                <div className="absolute right-0 mt-2 w-48 bg-cardbg border border-quokka-200 rounded-2xl shadow-xl py-2 space-y-1 z-50 animate-fade-in">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsUserDropdownOpen(false);
+                      onNavigateMyListings();
+                    }}
+                    className="w-full text-left px-4 py-2 text-xs font-semibold text-quokka-800 hover:bg-quokka-100 flex items-center gap-2 transition-colors"
+                  >
+                    <Tag className="w-4 h-4 text-quokka-600" />
+                    <span>My Listings</span>
+                  </button>
 
-              {/* User Avatar Badge & Logout */}
-              <div className="h-6 w-px bg-quokka-200/80 mx-1 hidden sm:block" />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsUserDropdownOpen(false);
+                      onNavigateMyPurchases();
+                    }}
+                    className="w-full text-left px-4 py-2 text-xs font-semibold text-quokka-800 hover:bg-quokka-100 flex items-center gap-2 transition-colors"
+                  >
+                    <Download className="w-4 h-4 text-quokka-600" />
+                    <span>My Purchases</span>
+                  </button>
 
-              <div className="flex items-center gap-2">
-                <span className="hidden md:flex items-center gap-1.5 text-xs font-bold text-quokka-800 bg-quokka-100 px-3 py-1.5 rounded-xl border border-quokka-200">
-                  <User className="w-3.5 h-3.5 text-quokka-500" />
-                  {user?.name}
-                </span>
+                  <div className="border-t border-quokka-100 my-1" />
 
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  className="py-2 px-3 rounded-xl bg-warmbg hover:bg-coral-50 text-quokka-700 hover:text-coral-600 border border-quokka-200 font-medium text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
-                  title="Log Out"
-                >
-                  <LogOut className="w-4 h-4" />
-                  <span className="hidden sm:inline">Log Out</span>
-                </button>
-              </div>
-            </>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="w-full text-left px-4 py-2 text-xs font-semibold text-coral-600 hover:bg-coral-50 flex items-center gap-2 transition-colors"
+                  >
+                    <LogOut className="w-4 h-4" />
+                    <span>Log Out</span>
+                  </button>
+                </div>
+              )}
+            </div>
           ) : (
             <>
               {/* Unauthenticated Nav Buttons */}
@@ -105,7 +186,7 @@ export default function Header({
                 onClick={onNavigateLogin}
                 className={`py-2 px-3.5 sm:px-4 rounded-xl font-display font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition-all cursor-pointer ${
                   currentStep === 'login'
-                    ? 'bg-quokka-200 text-quokka-950 shadow-sm'
+                    ? 'bg-quokka-200 text-quokka-950 border border-quokka-300'
                     : 'bg-warmbg hover:bg-quokka-100 text-quokka-800 border border-quokka-200'
                 }`}
               >
@@ -128,7 +209,133 @@ export default function Header({
             </>
           )}
         </div>
+
+        {/* Mobile Hamburger Toggle Button */}
+        <div className="flex md:hidden items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="p-2 rounded-xl bg-quokka-100 text-quokka-900 border border-quokka-200"
+          >
+            {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
       </div>
+
+      {/* Mobile Collapse Navigation Menu */}
+      {isMobileMenuOpen && (
+        <div className="md:hidden pt-3 pb-2 border-t border-quokka-200/80 mt-3 space-y-2 animate-fade-in">
+          {isAuthenticated ? (
+            <>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  onNavigateCreateQuiz();
+                }}
+                className={`w-full text-left py-2.5 px-4 rounded-xl font-semibold text-xs flex items-center gap-2 ${
+                  currentStep === 'upload' ? 'bg-quokka-200 text-quokka-950' : 'text-quokka-800 hover:bg-quokka-100'
+                }`}
+              >
+                <Sparkles className="w-4 h-4 text-coral-600" />
+                <span>Quiz (Create & Study)</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  onNavigateMarketplace();
+                }}
+                className={`w-full text-left py-2.5 px-4 rounded-xl font-semibold text-xs flex items-center gap-2 ${
+                  currentStep === 'marketplace' ? 'bg-quokka-200 text-quokka-950' : 'text-quokka-800 hover:bg-quokka-100'
+                }`}
+              >
+                <ShoppingBag className="w-4 h-4 text-quokka-600" />
+                <span>Notes Marketplace</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  onNavigateDashboard();
+                }}
+                className={`w-full text-left py-2.5 px-4 rounded-xl font-semibold text-xs flex items-center gap-2 ${
+                  currentStep === 'dashboard' ? 'bg-quokka-200 text-quokka-950' : 'text-quokka-800 hover:bg-quokka-100'
+                }`}
+              >
+                <BookOpen className="w-4 h-4 text-quokka-600" />
+                <span>My Quizzes</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  onNavigateMyListings();
+                }}
+                className={`w-full text-left py-2.5 px-4 rounded-xl font-semibold text-xs flex items-center gap-2 ${
+                  currentStep === 'my-listings' ? 'bg-quokka-200 text-quokka-950' : 'text-quokka-800 hover:bg-quokka-100'
+                }`}
+              >
+                <Tag className="w-4 h-4 text-quokka-600" />
+                <span>My Listings</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  onNavigateMyPurchases();
+                }}
+                className={`w-full text-left py-2.5 px-4 rounded-xl font-semibold text-xs flex items-center gap-2 ${
+                  currentStep === 'my-purchases' ? 'bg-quokka-200 text-quokka-950' : 'text-quokka-800 hover:bg-quokka-100'
+                }`}
+              >
+                <Download className="w-4 h-4 text-quokka-600" />
+                <span>My Purchases</span>
+              </button>
+
+              <div className="border-t border-quokka-200 pt-2">
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="w-full text-left py-2.5 px-4 rounded-xl font-semibold text-xs text-coral-600 hover:bg-coral-50 flex items-center gap-2"
+                >
+                  <LogOut className="w-4 h-4" />
+                  <span>Log Out ({user?.name})</span>
+                </button>
+              </div>
+            </>
+          ) : (
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  onNavigateLogin();
+                }}
+                className="flex-1 py-2.5 rounded-xl bg-warmbg border border-quokka-200 text-quokka-950 font-semibold text-xs flex items-center justify-center gap-1.5"
+              >
+                <LogIn className="w-4 h-4" />
+                <span>Log In</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  onNavigateSignup();
+                }}
+                className="flex-1 py-2.5 rounded-xl bg-coral-100 border border-coral-400 text-quokka-950 font-semibold text-xs flex items-center justify-center gap-1.5"
+              >
+                <UserPlus className="w-4 h-4 text-coral-600" />
+                <span>Sign Up</span>
+              </button>
+            </div>
+          )}
+        </div>
+      )}
     </header>
   );
 }
