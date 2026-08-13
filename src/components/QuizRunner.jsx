@@ -144,11 +144,11 @@ export default function QuizRunner({ quiz, onSubmitAnswers, onCancel }) {
                     <div
                       className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
                         isSelected
-                          ? 'border-quokka-600 bg-quokka-600 text-white'
+                          ? 'border-quokka-600 bg-quokka-200 text-quokka-950'
                           : 'border-quokka-300'
                       }`}
                     >
-                      {isSelected && <span className="text-[10px] font-bold">✓</span>}
+                      {isSelected && <span className="text-[10px] font-semibold">✓</span>}
                     </div>
                   </button>
                 );

@@ -40,7 +40,6 @@
     font-family: 'Plus Jakarta Sans', sans-serif;
   }
 
-  /* Ensure standard inputs and textareas always have explicit dark text */
   input, textarea, select {
     color: #341D0E;
     background-color: #FFFFFF;
@@ -83,22 +82,24 @@
   transform: translateY(-2px);
 }
 
-/* Custom button styles */
+/* Custom button styles - Dark readable text, no white text, no forced heavy bold */
 .btn-primary {
-  background: linear-gradient(135deg, #8A562B 0%, #57351D 100%);
-  color: #FFFFFF !important;
-  font-weight: 700;
+  background: #F4E3CB;
+  color: #341D0E;
+  font-weight: 600;
   border-radius: 1rem;
   padding: 0.75rem 1.5rem;
-  box-shadow: 0 4px 14px rgba(87, 53, 29, 0.3);
+  border: 2px solid #DFB480;
+  box-shadow: 0 4px 14px rgba(138, 86, 43, 0.1);
   transition: all 0.2s ease;
   cursor: pointer;
 }
 
 .btn-primary:hover {
-  background: linear-gradient(135deg, #6E4323 0%, #341D0E 100%);
+  background: #EBCFA9;
+  color: #341D0E;
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(87, 53, 29, 0.4);
+  box-shadow: 0 6px 18px rgba(138, 86, 43, 0.15);
 }
 
 .btn-primary:active {
@@ -106,26 +107,28 @@
 }
 
 .btn-coral {
-  background: linear-gradient(135deg, #FF6B52 0%, #E84D33 100%);
-  color: #FFFFFF !important;
-  font-weight: 700;
+  background: #FFE8E4;
+  color: #8A562B;
+  font-weight: 600;
   border-radius: 1rem;
   padding: 0.75rem 1.5rem;
-  box-shadow: 0 4px 14px rgba(232, 77, 51, 0.35);
+  border: 2px solid #FF8A75;
+  box-shadow: 0 4px 14px rgba(255, 107, 82, 0.15);
   transition: all 0.2s ease;
   cursor: pointer;
 }
 
 .btn-coral:hover {
-  background: linear-gradient(135deg, #E84D33 0%, #C93922 100%);
+  background: #FFD5CE;
+  color: #6E4323;
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(232, 77, 51, 0.45);
+  box-shadow: 0 6px 18px rgba(255, 107, 82, 0.2);
 }
 
 .btn-secondary {
   background: #FAF2E6;
-  color: #341D0E !important;
-  font-weight: 700;
+  color: #341D0E;
+  font-weight: 600;
   border-radius: 1rem;
   padding: 0.75rem 1.5rem;
   border: 1.5px solid #F4E3CB;
@@ -135,5 +138,5 @@
 
 .btn-secondary:hover {
   background: #F4E3CB;
-  color: #341D0E !important;
+  color: #341D0E;
 }

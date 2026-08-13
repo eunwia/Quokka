@@ -1,5 +1,5 @@
 import React from 'react';
-import { UserPlus, LogIn, Sparkles, FileText, Brain, Trophy, ArrowRight } from 'lucide-react';
+import { UserPlus, LogIn, FileText, Brain, Trophy } from 'lucide-react';
 
 export default function HomePage({ onNavigateSignup, onNavigateLogin }) {
   return (
@@ -16,7 +16,7 @@ export default function HomePage({ onNavigateSignup, onNavigateLogin }) {
         </div>
 
         {/* Website Title */}
-        <h1 className="font-display font-extrabold text-4xl sm:text-6xl text-quokka-950 tracking-tight mb-4">
+        <h1 className="font-display font-bold text-4xl sm:text-6xl text-quokka-950 tracking-tight mb-4">
           Quokka
         </h1>
 
@@ -32,9 +32,9 @@ export default function HomePage({ onNavigateSignup, onNavigateLogin }) {
           <button
             type="button"
             onClick={onNavigateSignup}
-            className="w-full sm:w-auto py-4 px-8 rounded-2xl bg-coral-500 hover:bg-coral-600 active:bg-coral-700 text-white font-display font-semibold text-lg shadow-coral-glow flex items-center justify-center gap-2.5 transition-all cursor-pointer hover:scale-105"
+            className="w-full sm:w-auto py-4 px-8 rounded-2xl bg-coral-100 hover:bg-coral-200 text-quokka-950 font-display font-semibold text-lg border border-coral-400 flex items-center justify-center gap-2.5 transition-all cursor-pointer hover:scale-105"
           >
-            <UserPlus className="w-5 h-5" />
+            <UserPlus className="w-5 h-5 text-coral-600" />
             <span>Sign Up Free</span>
           </button>
 
@@ -55,7 +55,7 @@ export default function HomePage({ onNavigateSignup, onNavigateLogin }) {
           <div className="w-12 h-12 bg-quokka-100 text-quokka-700 rounded-2xl mx-auto flex items-center justify-center">
             <FileText className="w-6 h-6" />
           </div>
-          <h3 className="font-display font-bold text-lg text-quokka-950">
+          <h3 className="font-display font-semibold text-lg text-quokka-950">
             Upload Anything
           </h3>
           <p className="text-xs sm:text-sm text-quokka-600 font-medium leading-relaxed">
@@ -67,7 +67,7 @@ export default function HomePage({ onNavigateSignup, onNavigateLogin }) {
           <div className="w-12 h-12 bg-coral-100 text-coral-600 rounded-2xl mx-auto flex items-center justify-center">
             <Brain className="w-6 h-6" />
           </div>
-          <h3 className="font-display font-bold text-lg text-quokka-950">
+          <h3 className="font-display font-semibold text-lg text-quokka-950">
             Instant AI Quizzes
           </h3>
           <p className="text-xs sm:text-sm text-quokka-600 font-medium leading-relaxed">
@@ -79,7 +79,7 @@ export default function HomePage({ onNavigateSignup, onNavigateLogin }) {
           <div className="w-12 h-12 bg-sage-100 text-sage-600 rounded-2xl mx-auto flex items-center justify-center">
             <Trophy className="w-6 h-6" />
           </div>
-          <h3 className="font-display font-bold text-lg text-quokka-950">
+          <h3 className="font-display font-semibold text-lg text-quokka-950">
             Track Your Progress
           </h3>
           <p className="text-xs sm:text-sm text-quokka-600 font-medium leading-relaxed">

@@ -100,7 +100,7 @@ export default function ForgotPasswordForm({ onNavigateLogin, onNavigateResetWit
                 <button
                   type="button"
                   onClick={() => onNavigateResetWithToken(successInfo.debugResetToken)}
-                  className="w-full mt-2 py-2.5 px-4 rounded-xl bg-quokka-600 hover:bg-quokka-700 text-white font-medium text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                  className="w-full mt-2 py-2.5 px-4 rounded-xl bg-quokka-200 hover:bg-quokka-300 text-quokka-950 font-medium text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer border border-quokka-400"
                 >
                   <span>Click here to test reset link with token</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -152,11 +152,11 @@ export default function ForgotPasswordForm({ onNavigateLogin, onNavigateResetWit
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full mt-2 py-3.5 px-6 rounded-2xl bg-coral-500 hover:bg-coral-600 active:bg-coral-700 text-white font-display font-semibold text-base shadow-coral-glow flex items-center justify-center gap-2 transition-all disabled:opacity-60 cursor-pointer"
+              className="w-full mt-2 py-3.5 px-6 rounded-2xl bg-coral-100 border border-coral-400 hover:bg-coral-200 text-quokka-950 font-display font-semibold text-base flex items-center justify-center gap-2 transition-all disabled:opacity-60 cursor-pointer"
             >
               {isSubmitting ? (
                 <>
-                  <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                  <div className="w-5 h-5 border-2 border-quokka-800/30 border-t-quokka-800 rounded-full animate-spin" />
                   <span>Generating Link...</span>
                 </>
               ) : (

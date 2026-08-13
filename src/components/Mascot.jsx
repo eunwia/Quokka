@@ -100,7 +100,7 @@ export default function Mascot({ mood = 'happy', message = null, className = '' 
         </svg>
 
         {/* Small badge */}
-        <span className="absolute -bottom-1 -right-1 bg-coral-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full shadow">
+        <span className="absolute -bottom-1 -right-1 bg-coral-100 border border-coral-400 text-coral-800 text-[10px] font-semibold px-1.5 py-0.5 rounded-full shadow">
           {mood === 'cheering' ? '🎉' : mood === 'studying' ? '📚' : '✨'}
         </span>
       </div>

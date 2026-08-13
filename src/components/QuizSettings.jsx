@@ -68,7 +68,7 @@ export default function QuizSettings({ onGenerate, onBack, isGenerating }) {
                     onClick={() => setNumQuestions(count)}
                     className={`py-3 px-4 rounded-2xl font-bold text-sm transition-all border-2 ${
                       numQuestions === count
-                        ? 'border-quokka-950 bg-quokka-950 text-white font-bold shadow-md scale-[1.02]'
+                        ? 'border-quokka-400 bg-quokka-200 text-quokka-950 font-semibold shadow-sm scale-[1.02]'
                         : 'border-quokka-200 bg-warmbg text-quokka-900 hover:border-quokka-300'
                     }`}
                   >

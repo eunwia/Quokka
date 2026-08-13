@@ -141,9 +141,9 @@ export default function UploadTab({ onTextConfirmed, onError }) {
         <div className="flex flex-wrap gap-2 mb-6 border-b border-quokka-200 pb-4">
           <button
             onClick={() => setActiveTab('pdf')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
               activeTab === 'pdf'
-                ? 'bg-quokka-950 text-white shadow-md'
+                ? 'bg-quokka-200 text-quokka-950 border border-quokka-400 shadow-sm'
                 : 'bg-quokka-100 text-quokka-900 hover:bg-quokka-200'
             }`}
           >
@@ -153,9 +153,9 @@ export default function UploadTab({ onTextConfirmed, onError }) {
 
           <button
             onClick={() => setActiveTab('docx')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
               activeTab === 'docx'
-                ? 'bg-quokka-950 text-white shadow-md'
+                ? 'bg-quokka-200 text-quokka-950 border border-quokka-400 shadow-sm'
                 : 'bg-quokka-100 text-quokka-900 hover:bg-quokka-200'
             }`}
           >
@@ -165,9 +165,9 @@ export default function UploadTab({ onTextConfirmed, onError }) {
 
           <button
             onClick={() => setActiveTab('image')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
               activeTab === 'image'
-                ? 'bg-quokka-950 text-white shadow-md'
+                ? 'bg-quokka-200 text-quokka-950 border border-quokka-400 shadow-sm'
                 : 'bg-quokka-100 text-quokka-900 hover:bg-quokka-200'
             }`}
           >
@@ -177,9 +177,9 @@ export default function UploadTab({ onTextConfirmed, onError }) {
 
           <button
             onClick={() => setActiveTab('text')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
               activeTab === 'text'
-                ? 'bg-quokka-950 text-white shadow-md'
+                ? 'bg-quokka-200 text-quokka-950 border border-quokka-400 shadow-sm'
                 : 'bg-quokka-100 text-quokka-900 hover:bg-quokka-200'
             }`}
           >

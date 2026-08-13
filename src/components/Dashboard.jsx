@@ -98,9 +98,9 @@ export default function Dashboard({ onSelectQuiz, onCreateNewQuiz, onError }) {
 
         <button
           onClick={onCreateNewQuiz}
-          className="py-3 px-5 rounded-2xl bg-coral-500 hover:bg-coral-600 active:bg-coral-700 text-white font-display font-semibold text-sm shadow-coral-glow flex items-center gap-2 transition-all cursor-pointer shrink-0"
+          className="py-3 px-5 rounded-2xl bg-coral-100 hover:bg-coral-200 border border-coral-400 text-quokka-950 font-display font-semibold text-sm flex items-center gap-2 transition-all cursor-pointer shrink-0"
         >
-          <Plus className="w-5 h-5" />
+          <Plus className="w-5 h-5 text-coral-600" />
           <span>Create New Quiz</span>
         </button>
       </div>
@@ -117,7 +117,7 @@ export default function Dashboard({ onSelectQuiz, onCreateNewQuiz, onError }) {
           <div className="w-20 h-20 bg-quokka-100 border-2 border-quokka-300 rounded-3xl mx-auto flex items-center justify-center text-4xl shadow-sm animate-bounce-gentle">
             📚
           </div>
-          <h3 className="font-display font-bold text-xl text-quokka-950">
+          <h3 className="font-display font-semibold text-xl text-quokka-950">
             No Quizzes Saved Yet!
           </h3>
           <p className="text-sm text-quokka-600 font-medium leading-relaxed">
@@ -125,9 +125,9 @@ export default function Dashboard({ onSelectQuiz, onCreateNewQuiz, onError }) {
           </p>
           <button
             onClick={onCreateNewQuiz}
-            className="mt-2 inline-flex items-center gap-2 py-3 px-6 rounded-2xl bg-coral-500 hover:bg-coral-600 text-white font-display font-semibold text-sm shadow-coral-glow transition-all cursor-pointer"
+            className="mt-2 inline-flex items-center gap-2 py-3 px-6 rounded-2xl bg-coral-100 hover:bg-coral-200 border border-coral-400 text-quokka-950 font-display font-semibold text-sm transition-all cursor-pointer"
           >
-            <Sparkles className="w-4 h-4" />
+            <Sparkles className="w-4 h-4 text-coral-600" />
             <span>Generate First Quiz</span>
           </button>
         </div>
@@ -151,7 +151,7 @@ export default function Dashboard({ onSelectQuiz, onCreateNewQuiz, onError }) {
                 </div>
 
                 {/* Title */}
-                <h3 className="font-display font-bold text-lg text-quokka-950 group-hover:text-coral-600 transition-colors line-clamp-2 mb-2">
+                <h3 className="font-display font-semibold text-lg text-quokka-950 group-hover:text-coral-600 transition-colors line-clamp-2 mb-2">
                   {quiz.title}
                 </h3>
 
@@ -172,7 +172,7 @@ export default function Dashboard({ onSelectQuiz, onCreateNewQuiz, onError }) {
               <div className="pt-4 border-t border-quokka-100 flex items-center justify-between">
                 {/* Score */}
                 {quiz.score !== null && quiz.score !== undefined ? (
-                  <div className="flex items-center gap-1.5 bg-sage-50 text-sage-600 px-3 py-1.5 rounded-2xl border border-sage-400 text-xs font-bold">
+                  <div className="flex items-center gap-1.5 bg-sage-50 text-sage-600 px-3 py-1.5 rounded-2xl border border-sage-400 text-xs font-semibold">
                     <Trophy className="w-4 h-4 text-sage-500" />
                     <span>Score: {quiz.score}/{quiz.totalQuestions} ({quiz.percentage}%)</span>
                   </div>
@@ -199,7 +199,7 @@ export default function Dashboard({ onSelectQuiz, onCreateNewQuiz, onError }) {
 
                   <button
                     onClick={() => onSelectQuiz(quiz.id)}
-                    className="py-2 px-4 rounded-xl bg-quokka-100 group-hover:bg-coral-500 group-hover:text-white text-quokka-900 font-display font-semibold text-xs flex items-center gap-1.5 transition-all shadow-sm"
+                    className="py-2 px-4 rounded-xl bg-quokka-100 hover:bg-quokka-200 text-quokka-950 font-display font-semibold text-xs flex items-center gap-1.5 transition-all shadow-sm border border-quokka-300"
                   >
                     <Play className="w-3.5 h-3.5 fill-current" />
                     <span>{quiz.score !== null && quiz.score !== undefined ? 'Retake' : 'Start'}</span>

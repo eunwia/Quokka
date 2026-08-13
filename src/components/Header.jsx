@@ -71,9 +71,9 @@ export default function Header({
               <button
                 type="button"
                 onClick={onNavigateCreateQuiz}
-                className="py-2 px-3 sm:px-4 rounded-xl bg-coral-500 hover:bg-coral-600 active:bg-coral-700 text-white font-display font-semibold text-xs sm:text-sm flex items-center gap-1.5 shadow-coral-glow transition-all cursor-pointer"
+                className="py-2 px-3 sm:px-4 rounded-xl bg-coral-100 hover:bg-coral-200 border border-coral-400 text-quokka-950 font-display font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition-all cursor-pointer"
               >
-                <PlusCircle className="w-4 h-4" />
+                <PlusCircle className="w-4 h-4 text-coral-600" />
                 <span className="hidden sm:inline">New Quiz</span>
               </button>
 
@@ -116,13 +116,13 @@ export default function Header({
               <button
                 type="button"
                 onClick={onNavigateSignup}
-                className={`py-2 px-3.5 sm:px-4 rounded-xl font-display font-semibold text-xs sm:text-sm flex items-center gap-1.5 shadow-coral-glow transition-all cursor-pointer ${
+                className={`py-2 px-3.5 sm:px-4 rounded-xl font-display font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition-all cursor-pointer ${
                   currentStep === 'signup'
-                    ? 'bg-coral-600 text-white'
-                    : 'bg-coral-500 hover:bg-coral-600 text-white'
+                    ? 'bg-coral-200 text-quokka-950 border border-coral-400'
+                    : 'bg-coral-100 hover:bg-coral-200 text-quokka-950 border border-coral-400'
                 }`}
               >
-                <UserPlus className="w-4 h-4" />
+                <UserPlus className="w-4 h-4 text-coral-600" />
                 <span>Sign Up</span>
               </button>
             </>

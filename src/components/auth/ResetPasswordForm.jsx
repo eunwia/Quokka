@@ -109,7 +109,7 @@ export default function ResetPasswordForm({ token: initialToken, onNavigateLogin
             <button
               type="button"
               onClick={onNavigateLogin}
-              className="w-full mt-2 py-3.5 px-6 rounded-2xl bg-coral-500 hover:bg-coral-600 active:bg-coral-700 text-white font-display font-semibold text-base shadow-coral-glow flex items-center justify-center gap-2 transition-all cursor-pointer"
+              className="w-full mt-2 py-3.5 px-6 rounded-2xl bg-coral-100 border border-coral-400 hover:bg-coral-200 text-quokka-950 font-display font-semibold text-base flex items-center justify-center gap-2 transition-all cursor-pointer"
             >
               <LogIn className="w-5 h-5" />
               <span>Log In Now</span>
@@ -219,11 +219,11 @@ export default function ResetPasswordForm({ token: initialToken, onNavigateLogin
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full mt-2 py-3.5 px-6 rounded-2xl bg-coral-500 hover:bg-coral-600 active:bg-coral-700 text-white font-display font-semibold text-base shadow-coral-glow flex items-center justify-center gap-2 transition-all disabled:opacity-60 cursor-pointer"
+              className="w-full mt-2 py-3.5 px-6 rounded-2xl bg-coral-100 border border-coral-400 hover:bg-coral-200 text-quokka-950 font-display font-semibold text-base flex items-center justify-center gap-2 transition-all disabled:opacity-60 cursor-pointer"
             >
               {isSubmitting ? (
                 <>
-                  <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                  <div className="w-5 h-5 border-2 border-quokka-800/30 border-t-quokka-800 rounded-full animate-spin" />
                   <span>Updating Password...</span>
                 </>
               ) : (
