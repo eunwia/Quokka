@@ -3,7 +3,15 @@ import { ArrowLeft, ArrowRight, CheckCircle, HelpCircle, ListFilter, PlayCircle 
 import Mascot from './Mascot';
 
 export default function QuizRunner({ quiz, onSubmitAnswers, onCancel }) {
-  const questions = quiz.questions || [];
+  const questions = Array.isArray(quiz)
+    ? quiz
+    : (Array.isArray(quiz?.questions)
+        ? quiz.questions
+        : (Array.isArray(quiz?.quiz)
+            ? quiz.quiz
+            : (Array.isArray(quiz?.questions?.questions)
+                ? quiz.questions.questions
+                : [])));
   const [currentIndex, setCurrentIndex] = useState(0);
   const [userAnswers, setUserAnswers] = useState({}); // { [questionId]: answerString }
   const [viewMode, setViewMode] = useState('card'); // 'card' | 'list'

@@ -145,10 +145,22 @@ export default function App() {
         throw new Error(data.error || 'Failed to generate quiz. Please check your text or try again.');
       }
 
+      const rawQuiz = data.quiz;
+      const questionsList = Array.isArray(rawQuiz)
+        ? rawQuiz
+        : (rawQuiz && Array.isArray(rawQuiz.questions)
+            ? rawQuiz.questions
+            : []);
+
+      if (questionsList.length === 0) {
+        throw new Error('No valid questions could be generated from your notes. Please try uploading clearer text.');
+      }
+
       setGeneratedQuiz({
         id: data.quizId,
-        questions: data.quiz,
-        title: data.title || `${textData.source || 'Study Material'} Quiz`
+        questions: questionsList,
+        title: data.title || rawQuiz?.quizTitle || `${textData.source || 'Study Material'} Quiz`,
+        summary: data.summary || rawQuiz?.summary || 'Answer all questions to test your knowledge.'
       });
       setUserAnswers({});
       setStep(STEP_QUIZ);
@@ -205,12 +217,17 @@ export default function App() {
       const res = await fetch(`/api/user-quizzes/${quizId}`, { credentials: 'include' });
       const data = await res.json();
       if (res.ok && data.success) {
+        const rawQuiz = data.quiz;
+        const questionsList = Array.isArray(rawQuiz?.questions)
+          ? rawQuiz.questions
+          : (Array.isArray(rawQuiz) ? rawQuiz : []);
+
         setGeneratedQuiz({
-          id: data.quiz.id,
-          title: data.quiz.title,
-          questions: data.quiz.questions
+          id: rawQuiz.id,
+          title: rawQuiz.title || 'Saved Practice Quiz',
+          questions: questionsList
         });
-        setUserAnswers(data.quiz.latestResult?.answers || {});
+        setUserAnswers(rawQuiz.latestResult?.answers || {});
         setStep(STEP_QUIZ);
       } else {
         setToastMessage(data.error || 'Failed to load quiz');

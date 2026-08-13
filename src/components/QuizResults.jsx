@@ -4,7 +4,13 @@ import { Award, CheckCircle2, XCircle, RotateCcw, RefreshCw, PlusCircle, BookOpe
 import Mascot from './Mascot';
 
 export default function QuizResults({ quiz, userAnswers, onRetakeSameQuiz, onGenerateNewQuiz, onUploadNewMaterial }) {
-  const questions = quiz.questions || [];
+  const questions = Array.isArray(quiz)
+    ? quiz
+    : (Array.isArray(quiz?.questions)
+        ? quiz.questions
+        : (Array.isArray(quiz?.quiz)
+            ? quiz.quiz
+            : []));
 
   // Calculate scores
   let correctCount = 0;

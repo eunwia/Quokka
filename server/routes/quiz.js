@@ -27,11 +27,27 @@ router.post('/generate', optionalAuth, async (req, res) => {
       userApiKey
     });
 
+    // Normalize quiz data structure
+    let questionsList = [];
+    let generatedTitle = title || '';
+    let generatedSummary = 'Answer all questions to test your knowledge.';
+
+    if (Array.isArray(quizData)) {
+      questionsList = quizData;
+    } else if (quizData && Array.isArray(quizData.questions)) {
+      questionsList = quizData.questions;
+      if (quizData.quizTitle) generatedTitle = quizData.quizTitle;
+      if (quizData.summary) generatedSummary = quizData.summary;
+    }
+
+    if (!generatedTitle) {
+      generatedTitle = questionsList[0]?.question?.substring(0, 45) + '...' || 'Untitled Study Quiz';
+    }
+
     let savedQuizId = null;
-    if (req.user && req.user.userId) {
+    if (req.user && req.user.userId && questionsList.length > 0) {
       savedQuizId = `qz_${crypto.randomUUID()}`;
-      const defaultTitle = title || quizData[0]?.question?.substring(0, 45) + '...' || 'Untitled Study Quiz';
-      
+
       try {
         db.prepare(`
           INSERT INTO quizzes (id, user_id, title, source, source_text, num_questions, question_type, difficulty, quiz_json)
@@ -39,13 +55,13 @@ router.post('/generate', optionalAuth, async (req, res) => {
         `).run(
           savedQuizId,
           req.user.userId,
-          defaultTitle,
+          generatedTitle,
           source || 'Uploaded Material',
           text,
-          quizData.length,
+          questionsList.length,
           questionType || 'mixed',
           difficulty || 'medium',
-          JSON.stringify(quizData)
+          JSON.stringify(questionsList)
         );
       } catch (dbErr) {
         console.error('Failed auto-saving quiz to user account:', dbErr);
@@ -54,7 +70,9 @@ router.post('/generate', optionalAuth, async (req, res) => {
 
     return res.json({
       success: true,
-      quiz: quizData,
+      quiz: questionsList,
+      title: generatedTitle,
+      summary: generatedSummary,
       quizId: savedQuizId
     });
 
