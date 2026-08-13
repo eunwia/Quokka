@@ -1,14 +1,27 @@
 import React, { useState, useEffect } from 'react';
+import { useAuth } from './context/AuthContext';
 import Header from './components/Header';
+import HomePage from './components/HomePage';
 import UploadTab from './components/UploadTab';
 import PreviewEditor from './components/PreviewEditor';
 import QuizSettings from './components/QuizSettings';
 import QuizRunner from './components/QuizRunner';
 import QuizResults from './components/QuizResults';
+import Dashboard from './components/Dashboard';
+import LoginForm from './components/auth/LoginForm';
+import SignupForm from './components/auth/SignupForm';
+import ForgotPasswordForm from './components/auth/ForgotPasswordForm';
+import ResetPasswordForm from './components/auth/ResetPasswordForm';
 import ApiKeyModal from './components/ApiKeyModal';
 import Toast from './components/Toast';
 
-// Application Steps
+// Application Navigation Steps
+const STEP_HOME = 'home';
+const STEP_LOGIN = 'login';
+const STEP_SIGNUP = 'signup';
+const STEP_FORGOT_PASSWORD = 'forgot-password';
+const STEP_RESET_PASSWORD = 'reset-password';
+const STEP_DASHBOARD = 'dashboard';
 const STEP_UPLOAD = 'upload';
 const STEP_PREVIEW = 'preview';
 const STEP_SETTINGS = 'settings';
@@ -16,8 +29,11 @@ const STEP_QUIZ = 'quiz';
 const STEP_RESULTS = 'results';
 
 export default function App() {
-  const [step, setStep] = useState(STEP_UPLOAD);
-  
+  const { user, isAuthenticated, isLoading } = useAuth();
+
+  const [step, setStep] = useState(STEP_HOME);
+  const [resetToken, setResetToken] = useState('');
+
   // Custom API key state
   const [apiKey, setApiKey] = useState('');
   const [isApiKeyModalOpen, setIsApiKeyModalOpen] = useState(false);
@@ -25,18 +41,49 @@ export default function App() {
   // Session Data State
   const [textData, setTextData] = useState({ text: '', source: '' });
   const [quizSettings, setQuizSettings] = useState({ numQuestions: 10, questionType: 'mixed', difficulty: 'medium' });
-  const [generatedQuiz, setGeneratedQuiz] = useState(null);
+  const [generatedQuiz, setGeneratedQuiz] = useState(null); // { id, title, questions }
   const [userAnswers, setUserAnswers] = useState({});
 
   // Loading & Error States
   const [isGenerating, setIsGenerating] = useState(false);
   const [toastMessage, setToastMessage] = useState(null);
 
-  // Load API Key on mount
+  // Load API Key and check URL search parameters on mount
   useEffect(() => {
     const savedKey = localStorage.getItem('quokka_anthropic_key');
     if (savedKey) setApiKey(savedKey);
+
+    // Check if token is in URL query parameters (e.g. ?token=123)
+    const urlParams = new URLSearchParams(window.location.search);
+    const tokenFromUrl = urlParams.get('token');
+    if (tokenFromUrl) {
+      setResetToken(tokenFromUrl);
+      setStep(STEP_RESET_PASSWORD);
+    }
   }, []);
+
+  // Sync authentication state with navigation
+  useEffect(() => {
+    if (isLoading) return;
+
+    if (!isAuthenticated) {
+      // If unauthenticated and trying to access protected routes, redirect to Home page
+      if (
+        step !== STEP_HOME &&
+        step !== STEP_LOGIN &&
+        step !== STEP_SIGNUP &&
+        step !== STEP_FORGOT_PASSWORD &&
+        step !== STEP_RESET_PASSWORD
+      ) {
+        setStep(STEP_HOME);
+      }
+    } else {
+      // If authenticated and on home/login/signup screens, redirect to dashboard
+      if (step === STEP_HOME || step === STEP_LOGIN || step === STEP_SIGNUP) {
+        setStep(STEP_DASHBOARD);
+      }
+    }
+  }, [isAuthenticated, isLoading]);
 
   const handleSaveApiKey = (newKey) => {
     setApiKey(newKey);
@@ -70,8 +117,10 @@ export default function App() {
       const response = await fetch('/api/quiz/generate', {
         method: 'POST',
         headers,
+        credentials: 'include',
         body: JSON.stringify({
           text: textData.text,
+          source: textData.source || 'Uploaded Material',
           numQuestions: settings.numQuestions,
           questionType: settings.questionType,
           difficulty: settings.difficulty,
@@ -84,7 +133,11 @@ export default function App() {
         throw new Error(data.error || 'Failed to generate quiz. Please check your text or try again.');
       }
 
-      setGeneratedQuiz(data.quiz);
+      setGeneratedQuiz({
+        id: data.quizId,
+        questions: data.quiz,
+        title: data.title || `${textData.source || 'Study Material'} Quiz`
+      });
       setUserAnswers({});
       setStep(STEP_QUIZ);
     } catch (err) {
@@ -95,9 +148,66 @@ export default function App() {
     }
   };
 
-  const handleSubmitQuizAnswers = (answers) => {
+  const handleSubmitQuizAnswers = async (answers) => {
     setUserAnswers(answers);
     setStep(STEP_RESULTS);
+
+    // If quiz is saved to database, save the quiz result
+    if (generatedQuiz && generatedQuiz.id && isAuthenticated) {
+      try {
+        const questions = generatedQuiz.questions || [];
+        let correctCount = 0;
+        questions.forEach((q) => {
+          const userAns = (answers[q.id] || '').trim().toLowerCase();
+          const correctAns = (q.correctAnswer || '').trim().toLowerCase();
+          let isCorrect = false;
+          if (q.type === 'identification') {
+            isCorrect = userAns === correctAns || (userAns.length > 2 && correctAns.includes(userAns));
+          } else {
+            isCorrect = userAns === correctAns;
+          }
+          if (isCorrect) correctCount++;
+        });
+
+        const total = questions.length;
+        const percentage = Math.round((correctCount / total) * 100);
+
+        await fetch(`/api/user-quizzes/${generatedQuiz.id}/results`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({
+            score: correctCount,
+            totalQuestions: total,
+            percentage,
+            answers
+          })
+        });
+      } catch (err) {
+        console.error('Failed saving quiz results:', err);
+      }
+    }
+  };
+
+  const handleSelectQuizFromDashboard = async (quizId) => {
+    try {
+      const res = await fetch(`/api/user-quizzes/${quizId}`, { credentials: 'include' });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setGeneratedQuiz({
+          id: data.quiz.id,
+          title: data.quiz.title,
+          questions: data.quiz.questions
+        });
+        setUserAnswers(data.quiz.latestResult?.answers || {});
+        setStep(STEP_QUIZ);
+      } else {
+        setToastMessage(data.error || 'Failed to load quiz');
+      }
+    } catch (err) {
+      console.error(err);
+      setToastMessage('Failed to load quiz');
+    }
   };
 
   const handleRetakeSameQuiz = () => {
@@ -113,16 +223,88 @@ export default function App() {
     setTextData({ text: '', source: '' });
     setGeneratedQuiz(null);
     setUserAnswers({});
-    setStep(STEP_UPLOAD);
+    setStep(isAuthenticated ? STEP_DASHBOARD : STEP_HOME);
   };
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-warmbg text-quokka-950">
+        <div className="text-center space-y-3">
+          <div className="w-16 h-16 bg-quokka-100 border-2 border-quokka-300 rounded-3xl mx-auto flex items-center justify-center text-3xl shadow-sm animate-spin">
+            🦘
+          </div>
+          <p className="font-display font-semibold text-quokka-700">Loading Quokka...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen flex flex-col bg-warmbg text-quokka-950 font-sans">
       {/* Top Header */}
-      <Header onReset={handleResetAll} />
+      <Header
+        onReset={handleResetAll}
+        currentStep={step}
+        onNavigateHome={() => setStep(STEP_HOME)}
+        onNavigateLogin={() => setStep(STEP_LOGIN)}
+        onNavigateSignup={() => setStep(STEP_SIGNUP)}
+        onNavigateDashboard={() => setStep(STEP_DASHBOARD)}
+        onNavigateCreateQuiz={() => setStep(STEP_UPLOAD)}
+      />
 
       {/* Main Container */}
       <main className="flex-1 max-w-4xl w-full mx-auto px-4 py-8 sm:px-8">
+        {/* Landing Home Page */}
+        {step === STEP_HOME && (
+          <HomePage
+            onNavigateSignup={() => setStep(STEP_SIGNUP)}
+            onNavigateLogin={() => setStep(STEP_LOGIN)}
+          />
+        )}
+
+        {/* Auth Screens */}
+        {step === STEP_LOGIN && (
+          <LoginForm
+            onNavigateSignup={() => setStep(STEP_SIGNUP)}
+            onNavigateForgotPassword={() => setStep(STEP_FORGOT_PASSWORD)}
+            onSuccess={() => setStep(STEP_DASHBOARD)}
+          />
+        )}
+
+        {step === STEP_SIGNUP && (
+          <SignupForm
+            onNavigateLogin={() => setStep(STEP_LOGIN)}
+            onSuccess={() => setStep(STEP_UPLOAD)}
+          />
+        )}
+
+        {step === STEP_FORGOT_PASSWORD && (
+          <ForgotPasswordForm
+            onNavigateLogin={() => setStep(STEP_LOGIN)}
+            onNavigateResetWithToken={(token) => {
+              setResetToken(token);
+              setStep(STEP_RESET_PASSWORD);
+            }}
+          />
+        )}
+
+        {step === STEP_RESET_PASSWORD && (
+          <ResetPasswordForm
+            token={resetToken}
+            onNavigateLogin={() => setStep(STEP_LOGIN)}
+          />
+        )}
+
+        {/* Dashboard ("My Quizzes") Screen */}
+        {step === STEP_DASHBOARD && (
+          <Dashboard
+            onSelectQuiz={handleSelectQuizFromDashboard}
+            onCreateNewQuiz={() => setStep(STEP_UPLOAD)}
+            onError={(msg) => setToastMessage(msg)}
+          />
+        )}
+
+        {/* Quiz Creation & Runner Flow */}
         {step === STEP_UPLOAD && (
           <UploadTab
             onTextConfirmed={handleTextConfirmedFromUpload}
@@ -149,15 +331,15 @@ export default function App() {
 
         {step === STEP_QUIZ && generatedQuiz && (
           <QuizRunner
-            quiz={generatedQuiz}
+            quiz={generatedQuiz.questions ? generatedQuiz : { questions: generatedQuiz }}
             onSubmitAnswers={handleSubmitQuizAnswers}
-            onCancel={() => setStep(STEP_SETTINGS)}
+            onCancel={() => setStep(STEP_DASHBOARD)}
           />
         )}
 
         {step === STEP_RESULTS && generatedQuiz && (
           <QuizResults
-            quiz={generatedQuiz}
+            quiz={generatedQuiz.questions ? generatedQuiz : { questions: generatedQuiz }}
             userAnswers={userAnswers}
             onRetakeSameQuiz={handleRetakeSameQuiz}
             onGenerateNewQuiz={handleGenerateNewQuiz}
@@ -168,7 +350,7 @@ export default function App() {
 
       {/* Footer */}
       <footer className="py-6 border-t border-quokka-200/70 text-center text-xs text-quokka-600 font-medium">
-        <p>🦘 Quokka — AI Study Quiz Generator (MVP) • Powered by Claude & Antigravity</p>
+        <p>🦘 Quokka</p>
       </footer>
 
       {/* Modals & Toasts */}

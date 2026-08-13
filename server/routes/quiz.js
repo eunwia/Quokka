@@ -1,4 +1,7 @@
 import express from 'express';
+import crypto from 'crypto';
+import db from '../db/index.js';
+import { optionalAuth } from '../middleware/authMiddleware.js';
 import { generateQuizFromText } from '../services/aiQuizService.js';
 
 const router = express.Router();
@@ -7,9 +10,9 @@ const router = express.Router();
  * POST /api/quiz/generate
  * Generates quiz JSON using AI or fallback generator
  */
-router.post('/generate', async (req, res) => {
+router.post('/generate', optionalAuth, async (req, res) => {
   try {
-    const { text, numQuestions, questionType, difficulty } = req.body;
+    const { text, source, title, numQuestions, questionType, difficulty } = req.body;
     const userApiKey = req.headers['x-anthropic-api-key'] || null;
 
     if (!text || text.trim().length === 0) {
@@ -24,9 +27,35 @@ router.post('/generate', async (req, res) => {
       userApiKey
     });
 
+    let savedQuizId = null;
+    if (req.user && req.user.userId) {
+      savedQuizId = `qz_${crypto.randomUUID()}`;
+      const defaultTitle = title || quizData[0]?.question?.substring(0, 45) + '...' || 'Untitled Study Quiz';
+      
+      try {
+        db.prepare(`
+          INSERT INTO quizzes (id, user_id, title, source, source_text, num_questions, question_type, difficulty, quiz_json)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        `).run(
+          savedQuizId,
+          req.user.userId,
+          defaultTitle,
+          source || 'Uploaded Material',
+          text,
+          quizData.length,
+          questionType || 'mixed',
+          difficulty || 'medium',
+          JSON.stringify(quizData)
+        );
+      } catch (dbErr) {
+        console.error('Failed auto-saving quiz to user account:', dbErr);
+      }
+    }
+
     return res.json({
       success: true,
-      quiz: quizData
+      quiz: quizData,
+      quizId: savedQuizId
     });
 
   } catch (error) {
